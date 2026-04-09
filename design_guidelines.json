@@ -1,0 +1,114 @@
+{
+  "theme": "light",
+  "archetype": "Swiss & High-Contrast",
+  "domain": "Forecasting, Analytics & Trading (Indian Compliance)",
+  "typography": {
+    "fonts": {
+      "heading": "Cabinet Grotesk",
+      "body": "Satoshi",
+      "mono": "JetBrains Mono"
+    },
+    "scale": {
+      "h1": "text-4xl tracking-tighter sm:text-5xl font-bold",
+      "h2": "text-3xl tracking-tight sm:text-4xl font-semibold",
+      "h3": "text-xl tracking-tight sm:text-2xl font-semibold",
+      "h4": "text-lg tracking-tight font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm text-slate-500",
+      "mono_label": "font-mono text-xs uppercase tracking-[0.1em]"
+    },
+    "rules": [
+      "No generic sans fonts like Inter or Roboto for headings.",
+      "Use tight tracking for headings.",
+      "Uppercase mono for metadata, tickers, or probability numbers."
+    ]
+  },
+  "colors": {
+    "background": "#F8F9FA",
+    "surface": "#FFFFFF",
+    "primary": "#0F172A",
+    "secondary": "#334155",
+    "accent": "#2563EB",
+    "positive": "#059669",
+    "negative": "#E11D48",
+    "border": "#E2E8F0",
+    "text_primary": "#0F172A",
+    "text_secondary": "#64748B",
+    "chart_palette": [
+      "#0F172A",
+      "#059669",
+      "#E11D48",
+      "#2563EB",
+      "#F59E0B"
+    ]
+  },
+  "layout": {
+    "grid_system": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+    "spacing": "p-6 for standard cards, p-4 for dense list items, gap-4 to gap-6 for component spacing",
+    "radius": "rounded-lg",
+    "rules": [
+      "Use the Control Room Grid mode: Every pixel utilized, no jagged bottoms.",
+      "Ensure inner paddings (p-6) prevent text collision with borders.",
+      "Containers must use border-slate-200 with solid white surface."
+    ]
+  },
+  "components": {
+    "card": "bg-white border border-slate-200 rounded-lg shadow-sm hover:shadow-md transition-shadow",
+    "button_primary": "bg-slate-900 text-white rounded-md font-medium px-4 py-2 hover:bg-slate-800 transition-colors",
+    "button_positive": "bg-emerald-600 text-white rounded-md font-medium px-4 py-2 hover:bg-emerald-700 transition-colors",
+    "button_negative": "bg-rose-600 text-white rounded-md font-medium px-4 py-2 hover:bg-rose-700 transition-colors",
+    "input": "border border-slate-200 bg-white rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900",
+    "navigation": "sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur-xl backdrop-saturate-150",
+    "badges": "inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-800"
+  },
+  "motion": {
+    "transitions": "transition-all duration-200 ease-in-out",
+    "hover_states": "hover:-translate-y-0.5 hover:shadow-md on cards. Button backgrounds explicitly darken.",
+    "rules": [
+      "Keep animations minimal and functional (micro-interactions only)."
+    ]
+  },
+  "media": {
+    "image_urls": {
+      "hero_background": {
+        "url": "https://images.unsplash.com/photo-1765046255462-198d49d07dd1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwZmluYW5jaWFsJTIwY2hhcnQlMjBkYXRhfGVufDB8fHx8MTc3NTc3Njc2NHww&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract white waveform with blurred background for analytics header"
+      },
+      "avatars": [
+        {
+          "url": "https://images.unsplash.com/photo-1576558656222-ba66febe3dec?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzV8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc3NTc3Njc2M3ww&ixlib=rb-4.1.0&q=85",
+          "description": "Professional avatar 1"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1769636929388-99eff95d3bf1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzV8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc3NTc3Njc2M3ww&ixlib=rb-4.1.0&q=85",
+          "description": "Professional avatar 2"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1762522926157-bcc04bf0b10a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzV8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc3NTc3Njc2M3ww&ixlib=rb-4.1.0&q=85",
+          "description": "Professional avatar 3"
+        }
+      ],
+      "category_thumbnails": [
+        {
+          "url": "https://images.unsplash.com/photo-1652876256405-3902cc201b22?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2ODh8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBhcmNoaXRlY3R1cmUlMjBidWlsZGluZ3xlbnwwfHx8fDE3NzU3NzY3NjN8MA&ixlib=rb-4.1.0&q=85",
+          "description": "Modern building thumbnail for Politics/Economy category"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1644088379091-d574269d422f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwxfHx0ZWNobm9sb2d5JTIwbmV0d29yayUyMGFic3RyYWN0fGVufDB8fHx8MTc3NTc3Njc2M3ww&ixlib=rb-4.1.0&q=85",
+          "description": "Network abstract for Tech/Crypto category"
+        }
+      ]
+    }
+  },
+  "instructions_to_main_agent": [
+    "CRITICAL: Do NOT use any gambling or betting terms. Use 'Forecast', 'Predict', 'Trade Contracts', 'Positions', 'Resolve', 'Shares', and 'Points'.",
+    "Must use Chart.js for all analytics and market probability charts as per the user's specific request. Remove any default recharts or d3 unless needed.",
+    "Rigorously implement 'data-testid' attributes on all interactive elements (e.g., data-testid='buy-yes-button', data-testid='market-card-X').",
+    "Emphasize the 'Points Wallet System' visually over real money. Show 'pts' or a custom coin icon instead of $.",
+    "For the trading interface (LMSR), clearly separate 'Yes' (emerald green) and 'No' (rose red) probabilities and actions.",
+    "Use Shadcn UI components extensively (Cards, Tables, Tabs, Dialogs) but strip out any default Vercel look by applying the high-contrast slate borders and crisp typgraphy.",
+    "Implement real-time updates visually by adding a subtle ping or flash animation to probabilities when they change.",
+    "In the Leaderboard, focus on accuracy % and points returned, reinforcing the 'skill-based' legal positioning.",
+    "For icons, install and use lucide-react (standard with shadcn) or @phosphor-icons/react if denser data requires it."
+  ]
+}
