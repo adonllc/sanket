@@ -839,9 +839,14 @@ async def get_portfolio(request: Request):
     
     positions = await db.positions.find({"user_id": user_id, "shares": {"$ne": 0}}, {"_id": 0}).to_list(100)
     
+    # Batch fetch all markets to avoid N+1 queries
+    market_ids = list(set(pos["market_id"] for pos in positions))
+    markets_list = await db.markets.find({"market_id": {"$in": market_ids}}, {"_id": 0}).to_list(len(market_ids))
+    markets_dict = {m["market_id"]: m for m in markets_list}
+    
     enriched_positions = []
     for pos in positions:
-        market = await db.markets.find_one({"market_id": pos["market_id"]}, {"_id": 0})
+        market = markets_dict.get(pos["market_id"])
         if market:
             current_price = market["probabilities"][pos["outcome_index"]]
             current_value = pos["shares"] * current_price
@@ -1035,8 +1040,19 @@ async def resolve_market(market_id: str, winning_outcome: int, request: Request)
     # Process all positions
     positions = await db.positions.find({"market_id": market_id, "shares": {"$ne": 0}}).to_list(1000)
     
+    # Batch fetch all affected users to avoid N+1 queries
+    user_ids = list(set(pos["user_id"] for pos in positions))
+    users_list = await db.users.find({"user_id": {"$in": user_ids}}).to_list(len(user_ids))
+    users_dict = {u["user_id"]: u for u in users_list}
+    
+    # Prepare batch operations
+    wallet_transactions = []
+    
     for pos in positions:
         user_id = pos["user_id"]
+        user_doc = users_dict.get(user_id)
+        if not user_doc:
+            continue
         
         if pos["outcome_index"] == winning_outcome:
             # Winner - gets 1 point per share
@@ -1055,16 +1071,16 @@ async def resolve_market(market_id: str, winning_outcome: int, request: Request)
                 }
             )
             
-            # Update accuracy
-            user_doc = await db.users.find_one({"user_id": user_id})
-            accuracy = (user_doc["accuracy_stats"]["correct_predictions"] / 
-                       user_doc["accuracy_stats"]["total_predictions"]) * 100
+            # Calculate new accuracy
+            new_correct = user_doc["accuracy_stats"]["correct_predictions"] + 1
+            new_total = user_doc["accuracy_stats"]["total_predictions"] + 1
+            accuracy = (new_correct / new_total) * 100
             await db.users.update_one(
                 {"user_id": user_id},
                 {"$set": {"accuracy_stats.accuracy": accuracy}}
             )
             
-            await db.wallet_transactions.insert_one({
+            wallet_transactions.append({
                 "transaction_id": f"txn_{uuid.uuid4().hex[:12]}",
                 "user_id": user_id,
                 "amount": payout,
@@ -1086,14 +1102,17 @@ async def resolve_market(market_id: str, winning_outcome: int, request: Request)
                 }
             )
             
-            user_doc = await db.users.find_one({"user_id": user_id})
-            if user_doc["accuracy_stats"]["total_predictions"] > 0:
-                accuracy = (user_doc["accuracy_stats"]["correct_predictions"] / 
-                           user_doc["accuracy_stats"]["total_predictions"]) * 100
+            new_total = user_doc["accuracy_stats"]["total_predictions"] + 1
+            if new_total > 0:
+                accuracy = (user_doc["accuracy_stats"]["correct_predictions"] / new_total) * 100
                 await db.users.update_one(
                     {"user_id": user_id},
                     {"$set": {"accuracy_stats.accuracy": accuracy}}
                 )
+    
+    # Batch insert wallet transactions
+    if wallet_transactions:
+        await db.wallet_transactions.insert_many(wallet_transactions)
     
     # Broadcast resolution
     await manager.broadcast({
@@ -1707,10 +1726,13 @@ async def health():
 app.include_router(api_router)
 
 # CORS
+cors_origins_env = os.environ.get("CORS_ORIGINS", "*")
+cors_origins = ["*"] if cors_origins_env == "*" else [origin.strip() for origin in cors_origins_env.split(",")]
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=[os.environ.get("FRONTEND_URL", "http://localhost:3000")],
+    allow_origins=cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
